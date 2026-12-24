@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحمد عبدالحافظ محمد | مهندس سوفتوير</title>
+<meta name="description" content="أحمد عبدالحافظ محمد، مهندس سوفتوير ببني مواقع ومتاجر إلكترونية بجانجو. Ahmed Abdelhafez Mohamed, software engineer building websites and online stores with Django.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Cpath d='M0 0h22v32H0z' fill='%238c1230'/%3E%3Cpath d='M25 10h3v12h-3z' fill='%23f6e9ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+/* ---------- الخطوط / Fonts ---------- */
+@font-face{font-family:"Alexandria";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/alexandria@5.3.1/files/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF}
+@font-face{font-family:"Alexandria";src:url(https://cdn.jsdelivr.net/npm/@fontsource-variable/alexandria@5.3.1/files/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+
+/* ---------- الألوان / Colours ---------- */
+:root{
+  --black:#000;
+  --wine:#5e0b1f;
+  --wine-lit:#8c1230;
+  --wine-deep:#2b0610;
+  --paper:#f6e9ea;
+  --dust:#c9a3a9;
+  --pad:clamp(20px,4vw,64px);
+  --ease:cubic-bezier(.7,0,.15,1);
+}
+
+*{box-sizing:border-box;margin:0}
+html{background:var(--black);scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{color:var(--paper);font:300 16.5px/1.85 "Alexandria",Tahoma,sans-serif;overflow-x:hidden}
+html[lang=en] body{line-height:1.65}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+::selection{background:var(--paper);color:var(--wine)}
+
+/* ---------- ظهور العناوين: شريط بيعدي ويسيب الكلام وراه / Heading reveal ---------- */
+h1,h2,h3{font-weight:600;line-height:1.35}
+html[lang=en] :is(h1,h2,h3){line-height:1.12;letter-spacing:-.02em}
+.rv{position:relative;display:inline-block}
+.rv::after{content:"";position:absolute;inset:.08em -.06em;background:var(--slab,var(--wine-lit));transform:scaleX(0)}
+.js .rv>span{opacity:0}
+.js .rv.in>span{opacity:1;transition:opacity 0s .5s}
+.js .rv.in::after{animation:slab 1s var(--ease)}
+.js .rv.done::after{animation:none}
+.js .rv.done>span{transition:none}
+@keyframes slab{
+  0%{transform:scaleX(0);transform-origin:var(--from) 50%}
+  50%{transform:scaleX(1);transform-origin:var(--from) 50%}
+  50.1%{transform:scaleX(1);transform-origin:var(--to) 50%}
+  100%{transform:scaleX(0);transform-origin:var(--to) 50%}
+}
+[dir=rtl]{--from:100%;--to:0%}
+[dir=ltr]{--from:0%;--to:100%}
+
+/* ---------- الهيدر / Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--black);height:72px;padding-inline:var(--pad);display:flex;align-items:center;gap:32px}
+.name{font-weight:700;font-size:18px;text-decoration:none;margin-inline-end:auto;white-space:nowrap}
+.top nav{display:flex;gap:28px}
+.top nav a{text-decoration:none;font-weight:400;font-size:15px;padding-block:10px;background:linear-gradient(var(--wine-lit),var(--wine-lit)) no-repeat 100% 100%/0 3px;transition:background-size .4s var(--ease)}
+html[lang=en] .top nav a{background-position:0 100%}
+.top nav a:is(:hover,.now){background-size:100% 3px}
+.lang{min-width:84px;height:44px;text-align:center;background:var(--wine);font-weight:500;font-size:15px;transition:background .3s}
+.lang:hover{background:var(--wine-lit)}
+
+/* ---------- الهيرو / Hero ---------- */
+.hero{position:relative;height:calc(100svh - 72px);min-height:400px;max-height:920px;overflow:hidden}
+.hero{touch-action:pan-y;background:var(--black)}
+.plan{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.layer{position:absolute;inset:0;container-type:inline-size}
+.live{background:var(--wine)}
+.panel-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(20px,3.2vw,44px) var(--pad)}
+.head{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.head h1{white-space:nowrap;font-size:var(--size,12vw);width:max-content}
+.head h1 .rv{display:table}
+.role{display:flex;align-items:center;flex-wrap:wrap;gap:.4em;font-weight:400;font-size:clamp(20px,calc(var(--size,60px)*.36),64px);line-height:1.3;margin-top:.5em}
+.roll{display:inline-block;height:1.75em;background:var(--black);overflow:hidden;position:relative;width:var(--rw,8em);transition:width .6s var(--ease)}
+.roll span{position:absolute;inset-block:0;inset-inline-start:.5em;line-height:1.75em;white-space:nowrap}
+.foot{display:flex;align-items:end;gap:24px 56px}
+.foot p{max-width:44ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;font-weight:500;text-decoration:none;white-space:nowrap;color:var(--black);background:linear-gradient(var(--fill,var(--black)) 0 0) no-repeat var(--to) 0/0 100% var(--base,var(--paper));transition:background-size .45s var(--ease),color .3s .08s}
+.btn:hover{background-size:100% 100%;background-position:var(--from) 0;color:var(--paper)}
+.btn.dark{--base:var(--black);--fill:var(--paper);color:var(--paper)}
+.btn.dark:hover{color:var(--black)}
+.btn:active{transform:translateY(2px)}
+.hint{margin-inline-start:auto;font-size:15px;color:#e8c6cb;text-align:end;transition:opacity .4s}
+/* نسخة المخطط: نفس العناصر بحدودها بس */
+.blue h1{color:var(--black);-webkit-text-stroke:3px var(--paper);paint-order:stroke fill;text-shadow:none}
+.blue .role,.blue .foot p,.blue .hint{color:var(--dust)}
+.blue .roll{background:var(--black);box-shadow:inset 0 0 0 1px var(--wine-lit)}
+.blue .roll span{direction:ltr;font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;font-size:.8em;line-height:2.19em;inset-inline:0;text-align:center;color:#e2607f}
+.blue .btn{background:var(--black);color:var(--paper);box-shadow:inset 0 0 0 1px var(--dust)}
+@container (max-width:900px){.hint{display:none}}
+@container (max-width:700px){.foot{flex-direction:column;align-items:start}}
+.grip{position:absolute;top:0;bottom:0;left:0;width:0;pointer-events:none;outline:none}
+.grip::before{content:"";position:absolute;inset-block:0;left:-1px;width:2px;background:var(--paper);transform:skewX(var(--slant,0deg))}
+.grip i{position:absolute;left:-24px;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.grip svg{width:19px;height:19px;fill:none;stroke:var(--black);stroke-width:1.5}
+.grip:focus-visible i{outline:2px solid var(--paper);outline-offset:4px}
+
+/* ---------- الشغل / Work ---------- */
+section{padding:clamp(80px,11vw,160px) var(--pad) 0}
+.big{font-size:clamp(52px,8.5vw,132px);margin-bottom:clamp(24px,3vw,44px)}
+.note{max-width:52ch;color:var(--dust);margin-bottom:clamp(28px,3.4vw,48px)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:clamp(24px,3vw,44px);position:relative;background:var(--wine-deep)}
+.tabs::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:50%;background:var(--wine);transition:inset-inline-start .6s var(--ease)}
+.tabs.two::before{inset-inline-start:50%}
+.tabs button{position:relative;min-height:76px;padding:14px clamp(14px,2.2vw,32px);font-weight:600;font-size:clamp(15px,1.7vw,24px);line-height:1.45;color:var(--dust);transition:color .3s}
+.tabs button:is(:hover,[aria-selected=true]){color:var(--paper)}
+.work{display:grid;grid-template-columns:minmax(280px,4fr) 8fr;gap:clamp(28px,4vw,64px);align-items:start}
+.item{border-top:1px solid #4a1520}
+.item:last-child{border-bottom:1px solid #4a1520}
+.item>button{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:100%;padding-block:18px;font-weight:600;font-size:clamp(18px,1.5vw,22px);line-height:1.5;color:var(--dust);transition:color .3s,padding .5s var(--ease)}
+.item small{font-size:14px;font-weight:400;color:var(--dust);white-space:nowrap}
+.item>button:hover{color:var(--paper);padding-inline-start:14px}
+.item.on>button{color:var(--paper)}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s var(--ease),visibility .55s}
+.item.on .more{grid-template-rows:1fr;visibility:visible}
+.more>div{overflow:hidden}
+.more p{color:var(--dust);max-width:44ch}
+.more a{display:inline-block;margin:12px 4px 6px;font-weight:500;text-underline-offset:6px;text-decoration-color:var(--wine-lit);text-decoration-thickness:3px}
+.more>div::after{content:"";display:block;height:22px}
+.show{position:sticky;top:96px}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--wine-deep);display:flex;justify-content:center}
+.frame{position:relative;height:100%;width:100%;background:var(--wine);overflow:hidden;transition:width .8s var(--ease)}
+.stage.mob .frame{width:31%}
+.b{position:absolute;transition:all .8s var(--ease)}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;animation:wipe .8s var(--ease)}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.view{display:flex;margin-top:14px}
+.view button{padding:9px 22px;min-height:44px;font-size:15px;font-weight:400;color:var(--dust);transition:background .4s,color .3s}
+.view button[aria-pressed=true]{background:var(--wine);color:var(--paper)}
+
+/* ---------- بعمل إيه / What I do ---------- */
+.about{font-weight:500;font-size:clamp(22px,2.7vw,40px);line-height:1.75;max-width:24em;margin-bottom:clamp(36px,5vw,72px)}
+html[lang=en] .about{line-height:1.45}
+.about span{color:#6d3a45;transition:color .5s}
+.about span.lit{color:inherit}
+.cols{display:flex;height:440px;gap:4px;margin-inline:calc(var(--pad)*-1)}
+.col{text-align:start;flex:1 1 0;min-width:0;overflow:hidden;position:relative;background:var(--wine-deep);padding:32px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:flex-grow .8s var(--ease),background .6s}
+.col.on{flex-grow:2.6;background:var(--wine);cursor:default}
+.col h3{font-size:clamp(28px,3.2vw,48px);white-space:nowrap;transform-origin:var(--from) 0;transform:scale(.62);transition:transform .8s var(--ease)}
+.col.on h3{transform:none}
+.col div{width:min(440px,72vw);opacity:0;transition:opacity .25s}
+.col.on div{opacity:1;transition:opacity .5s .4s}
+.col .tools{color:#e8c6cb;margin-top:10px}
+
+/* ---------- كلمني / Contact ---------- */
+.contact>:not(.plan){position:relative}
+.contact{position:relative;margin-top:clamp(80px,11vw,160px);padding-block:clamp(48px,7vw,100px) 32px;background:var(--wine)}
+.contact .rv{--slab:var(--black)}
+.contact .big{font-size:clamp(34px,10.8vw,132px)}
+html[lang=ar] .big{line-height:1.5}
+.reach{display:flex;flex-wrap:wrap;gap:28px 64px;align-items:center;justify-content:space-between}
+.reach p{max-width:40ch;font-size:19px}
+.links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:clamp(48px,7vw,96px)}
+.links a{padding-block:10px;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:8px;transition:text-decoration-color .3s}
+.links a:hover{text-decoration-color:currentColor}
+.links span{margin-inline-start:auto;padding-block:10px;color:#e8c6cb}
+
+/* ---------- مسحة تغيير اللغة / Language wipe ---------- */
+.curtain{position:fixed;inset:0;z-index:50;display:grid;place-items:center;visibility:hidden;font-weight:500;font-size:clamp(56px,10vw,150px);line-height:1.5;overflow:hidden}
+.curtain span{position:relative;grid-area:1/1;opacity:0;transition:opacity .3s}
+.curtain.shut span{opacity:1}
+.sweep{position:absolute;inset:0;background:var(--wine);clip-path:polygon(0 0,0 0,0 0,0 0);pointer-events:none}
+.stage .sweep{background:var(--wine-lit)}
+
+@media(max-width:860px){
+  .work{grid-template-columns:1fr}
+  .show{order:-1;position:static}
+  .cols{flex-direction:column;height:auto}
+  .col{flex:none;height:84px;padding:24px var(--pad);transition:height .7s var(--ease),background .6s}
+  .col.on{height:300px}
+  .col div{width:100%}
+  .col h3{font-size:34px}
+  .links span{margin-inline-start:0;width:100%}
+}
+@media(max-width:620px){
+  .top{gap:18px;height:64px}
+  .name{font-size:15.5px}
+  .top nav{position:fixed;inset-inline:0;bottom:0;z-index:20;background:var(--black);border-top:1px solid #4a1520;gap:0;padding-bottom:env(safe-area-inset-bottom)}
+  .top nav a{flex:1;text-align:center;padding-block:15px;font-size:14.5px;background-position:50% 0!important}
+  body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+  .hero .acts .btn{padding-inline:18px}
+  .lang{min-width:72px}
+  .hero{height:calc(100svh - 121px)}
+  .grip i{width:40px;height:40px;left:-20px;margin-top:-20px}
+  .btn{padding-inline:20px}
+}
+@media(max-height:660px){
+  .foot p{display:none}
+  .panel-in{padding-block:18px;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
+  .head,.head *,.head *::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+  إزاي تعدّل الكلام:
+  - العربي مكتوب جوه العنصر، والإنجليزي في data-en
+  - الإيميل واللينكات والمشاريع: في أول الـ <script> تحت
+============================================================= -->
+
+<header class="top">
+  <a class="name" href="#top" data-en="Ahmed Abdelhafez Mohamed">أحمد عبدالحافظ محمد</a>
+  <nav>
+    <a href="#work" data-en="Work">شغلي</a>
+    <a href="#do" data-en="What I do">بعمل إيه</a>
+    <a href="#contact" data-en="Contact">كلمني</a>
+  </nav>
+  <button class="lang" id="lang" type="button"></button>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <canvas class="plan" id="plan" aria-hidden="true"></canvas>
+    <div class="layer blue" id="blue" aria-hidden="true"></div>
+    <div class="layer live" id="panel">
+      <div class="panel-in">
+        <div class="head" id="head">
+          <h1 id="title">أحمد عبدالحافظ</h1>
+          <p class="role"><span data-en="Software engineer. I build">مهندس سوفتوير، ببني</span> <span class="roll" id="roll"></span></p>
+        </div>
+        <div class="foot" id="foot">
+          <p data-en="From the first sketch to the live server, built with Python and Django, or with WordPress when that suits you better.">من أول فكرة لحد ما الموقع يشتغل على السيرفر، ببايثون وجانجو، أو ووردبريس لو ده الأنسب ليك.</p>
+          <div class="acts">
+            <a class="btn" href="#work" data-en="See my work">شوف شغلي</a>
+            <a class="btn dark" href="#contact" data-en="Contact me">كلمني</a>
+          </div>
+          <span class="hint" data-en="Move across to build the page">حرّك الخط وشوف الموقع بيتبني</span>
+        </div>
+      </div>
+    </div>
+    <div class="grip" id="grip" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 2 10l5 5M13 5l5 5-5 5"/></svg></i></div>
+  </div>
+
+  <section id="work">
+    <h2 class="big"><span class="rv"><span data-en="My work">شغلي</span></span></h2>
+    <p class="note" data-en="Some are built with Django and some with WordPress. Each one says which.">فيهم مواقع معمولة بجانجو ومواقع ووردبريس، ومكتوب جنب كل واحد معمول بإيه.</p>
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" role="tab" data-cat="pages" data-en="Landing pages and company sites">لاندنج بيدج ومواقع تعريفية</button>
+      <button type="button" role="tab" data-cat="shops" data-en="Online stores">متاجر إلكترونية</button>
+    </div>
+    <div class="work">
+      <div id="list"></div>
+      <div class="show">
+        <div class="stage" id="stage"><div class="frame" id="frame"></div><div class="sweep" aria-hidden="true"></div></div>
+        <div class="view">
+          <button type="button" data-view="desk" aria-pressed="true" data-en="Desktop">ديسكتوب</button>
+          <button type="button" data-view="mob" aria-pressed="false" data-en="Mobile">موبايل</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="do">
+    <h2 class="about" id="about" data-en="I'm Ahmed, a software engineer who works on the web. I take the whole site, from what people tap to where the data lives.">أنا أحمد، مهندس سوفتوير شغلي كله في الويب. بمسك الموقع كامل، من الزرار اللي الناس بتدوس عليه لحد المكان اللي البيانات بتتخزن فيه.</h2>
+    <div class="cols" id="cols">
+      <article class="col" tabindex="0">
+        <h3 data-en="Frontend">الواجهة</h3>
+        <div>
+          <p data-en="Fast, clear pages that work in Arabic and English and adapt to every screen size.">صفحات سريعة وواضحة، شغالة عربي وإنجليزي، ومتظبطة على كل مقاسات الشاشات.</p>
+          <p class="tools" data-en="HTML, CSS, JavaScript">HTML, CSS, JavaScript</p>
+        </div>
+      </article>
+      <article class="col on" tabindex="0">
+        <h3 data-en="Backend">الباك إند</h3>
+        <div>
+          <p data-en="The logic behind the page: accounts, orders, admin panels and links to other services. I also have sites running on WordPress.">اللي بيحصل ورا الصفحة: حسابات وطلبات ولوحات تحكم وربط مع خدمات تانية. وعندي كمان مواقع شغالة ووردبريس.</p>
+          <p class="tools" data-en="Python, Django, REST APIs, WordPress">Python, Django, REST APIs, WordPress</p>
+        </div>
+      </article>
+      <article class="col" tabindex="0">
+        <h3 data-en="Data">البيانات</h3>
+        <div>
+          <p data-en="Databases organised so the site stays quick and easy to extend as it grows.">قواعد بيانات متنظمة، عشان الموقع يفضل سريع وسهل نزود عليه لما يكبر.</p>
+          <p class="tools" data-en="Django ORM, SQL">Django ORM, SQL</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <canvas class="plan" id="guides" aria-hidden="true"></canvas>
+    <h2 class="big"><span class="rv"><span data-en="Let's build it">يلا نبني موقعك</span></span></h2>
+    <div class="reach">
+      <p data-en="Have a site to build, or one that needs fixing? Tell me what it should do.">عندك موقع عايز تبنيه، أو موقع محتاج يتظبط؟ ابعتلي وقولي المفروض يعمل إيه.</p>
+      <div class="acts">
+        <a class="btn" id="mail"></a>
+        <button class="btn dark" id="copy" type="button" aria-live="polite" data-en="Copy email">انسخ الإيميل</button>
+      </div>
+    </div>
+    <div class="links" id="links"></div>
+  </section>
+</main>
+<div class="curtain" id="curtain" aria-hidden="true"><div class="sweep"></div><span></span></div>
+
+<script>
+/* ==================== بياناتك / YOUR DETAILS ==================== */
+const ME = {
+  name:     { ar: "أحمد عبدالحافظ محمد", en: "Ahmed Abdelhafez Mohamed" },
+  headline: { ar: ["أحمد", "عبدالحافظ"], en: ["Ahmed", "Abdelhafez"] },   // الاسم الكبير في أول الصفحة
+  email:    "you@example.com",
+  whatsapp: "",   // رقمك بكود الدولة ومن غير + ، أول ما تكتبه زرار الواتساب هيظهر لوحده
+  github:   "",   // اللينك كامل، ولو فاضي مش هيظهر
+  linkedin: ""    // اللينك كامل، ولو فاضي مش هيظهر
+};
+
+/* ==================== مشاريعك / YOUR PROJECTS ====================
+   image / imageMobile : ارفع الصور جنب الملف واكتب المسار، مثلا "images/shop.jpg"
+                         المقاس المناسب: 1600×1000 للديسكتوب و 620×1250 للموبايل
+   cat                : "pages" للاندنج والمواقع التعريفية، أو "shops" للمتاجر
+   madeWith           : "django" أو "wordpress"، وبيظهر جنب اسم المشروع
+   من غير صورة هيظهر رسم متحرك حسب sketch: "landing" "company" "article" "shop" "product" "cart"
+   لزيادة مشروع: انسخ أي بلوك من { لـ } وغيّر الكلام                                   */
+const PROJECTS = [
+
+  /* ---- لاندنج بيدج ومواقع تعريفية ---- */
+  { cat: "pages",
+    title: { ar: "اسم الموقع الأول", en: "First site" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "django", url: "", image: "", imageMobile: "", sketch: "landing" },
+  { cat: "pages",
+    title: { ar: "اسم الموقع التاني", en: "Second site" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "wordpress", url: "", image: "", imageMobile: "", sketch: "company" },
+  { cat: "pages",
+    title: { ar: "اسم الموقع التالت", en: "Third site" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "django", url: "", image: "", imageMobile: "", sketch: "article" },
+
+  /* ---- متاجر إلكترونية ---- */
+  { cat: "shops",
+    title: { ar: "اسم المتجر الأول", en: "First store" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "django", url: "", image: "", imageMobile: "", sketch: "shop" },
+  { cat: "shops",
+    title: { ar: "اسم المتجر التاني", en: "Second store" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "wordpress", url: "", image: "", imageMobile: "", sketch: "product" },
+  { cat: "shops",
+    title: { ar: "اسم المتجر التالت", en: "Third store" },
+    text:  { ar: "سطر أو اتنين: المشروع بيعمل إيه، ولمين، وإنت عملت فيه إيه.", en: "A line or two: what it does, who it is for, and what you built." },
+    madeWith: "django", url: "", image: "", imageMobile: "", sketch: "cart" },
+];
+
+/* الكلام اللي بيتبدل في أول الصفحة */
+const ROLL = {
+  ar: ["متاجر إلكترونية", "لاندنج بيدج", "مواقع ووردبريس", "مواقع تعريفية", "باك إند بجانجو"],
+  en: ["online stores", "landing pages", "WordPress sites", "company sites", "Django backends"]
+};
+const MADE = { django: { ar: "جانجو", en: "Django" }, wordpress: { ar: "ووردبريس", en: "WordPress" } };
+
+
+/* ==================== الكود / Code ==================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const root = document.documentElement;
+root.classList.add("js");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const inOut = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+let lang = "ar";
+
+/* --- مسحة مايلة: بتغطي العنصر، تغيّر اللي وراها، وتكمل في نفس الاتجاه --- */
+async function sweep(host, startSide, change, hold = 120) {
+  const el = host.querySelector(".sweep"), k = 14;                       // k = ميل الخط
+  const at = p => { const x = p * (100 + k * 2) - k; return startSide === "left" ? x : 100 - x; };
+  const shape = (a, b) => `polygon(${at(a) + k / 2}% 0, ${at(b) + k / 2}% 0, ${at(b) - k / 2}% 100%, ${at(a) - k / 2}% 100%)`;
+  const go = (f, t) => { el.style.clipPath = t; return el.animate([{ clipPath: f }, { clipPath: t }], { duration: 700, easing: "cubic-bezier(.7,0,.15,1)" }).finished; };
+  await go(shape(0, 0), shape(0, 1));
+  host.classList.add("shut"); change();
+  await new Promise(d => setTimeout(d, hold));
+  host.classList.remove("shut");
+  await go(shape(0, 1), shape(1, 1));
+}
+
+/* --- خطوط التصميم: طالعة من حدود العناصر الحقيقية، وعليها نبضات ضوء ---
+   labels: بيكتب على كل عنصر مقاسه (الهيرو)، ومن غيرها مربع واحد بيتنقل (الفوتر) */
+function makePlan(canvas, host, parts, labels) {
+  const pen = canvas.getContext("2d");
+  let born = 0, last = 0, box = null, hovered = null, pulses = [];
+  if (!labels) {
+    host.addEventListener("pointerover", e => { hovered = parts().find(p => p.contains(e.target)) || null; });
+    host.addEventListener("pointerleave", () => { hovered = null; });
+  }
+  return function draw(now) {
+    const W = host.clientWidth, H = host.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); pulses = []; }
+    if (!born) born = now;
+    const dt = Math.min(.05, (now - last) / 1000), age = calm ? 9 : (now - born) / 1000; last = now;
+    const o = host.getBoundingClientRect(), els = parts(), pad = 6;
+    const rects = els.map(e => { const q = e.getBoundingClientRect(); return { x: q.left - o.left - pad, y: q.top - o.top - pad, w: q.width + pad * 2, h: q.height + pad * 2, tw: q.width, th: q.height }; });
+    const lines = a => [...new Set(a.map(v => Math.round(v) + .5))].sort((p, q) => p - q);
+    const xs = lines(rects.flatMap(q => [q.x, q.x + q.w])).filter(x => x > 1 && x < W - 1), ys = lines(rects.flatMap(q => [q.y, q.y + q.h])).filter(y => y > 1 && y < H - 1);
+  
+    pen.setTransform(dpr, 0, 0, dpr, 0, 0); pen.clearRect(0, 0, W, H);
+    // الخطوط بترسم نفسها أول ما القسم يظهر
+    pen.lineWidth = 1; pen.strokeStyle = "rgba(246,233,234,.15)"; pen.beginPath();
+    const grow = i => inOut(clamp((age - i * .07) / 1.1, 0, 1));
+    xs.forEach((x, i) => { pen.moveTo(x, 0); pen.lineTo(x, H * grow(i)); });
+    ys.forEach((y, i) => { const g = W * grow(i + 2); lang === "ar" ? (pen.moveTo(W, y), pen.lineTo(W - g, y)) : (pen.moveTo(0, y), pen.lineTo(g, y)); });
+    pen.stroke();
+  
+    // نبضات ضوء ماشية على الخطوط وبتلف عند التقاطعات
+    if (!calm && age > 1.6 && xs.length && ys.length) {
+      while (pulses.length < (W < 700 ? 3 : 5)) {
+        const k = pulses.length, flat = k % 2 === 0;
+        pulses.push(flat ? { x: 0, y: ys[k * 2 % ys.length], dx: 1, dy: 0, path: [], turn: 0 } : { x: xs[k * 3 % xs.length], y: 0, dx: 0, dy: 1, path: [], turn: 1 });
+      }
+      pulses.forEach(p => {
+        const step = 210 * dt, ax = p.dx ? "x" : "y", dir = p.dx || p.dy, from = p[ax], to = from + step * dir;
+        const cross = (p.dx ? xs : ys).find(v => dir > 0 ? v > from + .01 && v <= to : v < from - .01 && v >= to);
+        p.path.push([p.x, p.y]);
+        if (cross !== undefined && ++p.turn % 3 === 0) {
+          p[ax] = cross; p.path.push([p.x, p.y]);
+          const mid = p.dx ? p.y < H / 2 : p.x < W / 2;       // يلف ناحية المساحة الأكبر
+          if (p.dx) { p.dx = 0; p.dy = mid ? 1 : -1; } else { p.dy = 0; p.dx = mid ? 1 : -1; }
+        } else p[ax] = to;
+        if (p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) {
+          p.path = [];
+          if (p.dx) { p.x = p.dx > 0 ? 0 : W; p.y = ys[(ys.findIndex(v => Math.abs(v - p.y) < 2) + 2) % ys.length]; }
+          else { p.y = p.dy > 0 ? 0 : H; p.x = xs[(xs.findIndex(v => Math.abs(v - p.x) < 2) + 2) % xs.length]; }
+        }
+        const pts = [...p.path, [p.x, p.y]]; let left = 130, i = pts.length - 1;
+        pen.lineWidth = 1.5;
+        for (; i > 0 && left > 0; i--) {
+          const [a, b] = pts[i], [c, d] = pts[i - 1];
+          pen.strokeStyle = `rgba(246,233,234,${(.75 * left / 130).toFixed(3)})`;
+          pen.beginPath(); pen.moveTo(a, b); pen.lineTo(c, d); pen.stroke();
+          left -= Math.hypot(a - c, b - d);
+        }
+        p.path = p.path.slice(Math.max(0, i));
+        pen.fillStyle = "#f6e9ea"; pen.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
+      });
+    }
+  
+    if (labels) {                                           // مقاس كل عنصر جنبه
+      if (age < 1) return;
+      pen.globalAlpha = clamp(age - 1, 0, 1);
+      pen.font = '500 12px "Alexandria", sans-serif'; pen.direction = "ltr"; pen.textAlign = "left"; pen.textBaseline = "middle";
+      els.forEach((e, i) => {
+        const q = rects[i], tag = e.matches(".rv") ? "h1" : e.matches(".btn") ? "a" : e.matches(".roll") ? "span" : "p";
+        const x = Math.round(q.x) + .5, y = Math.round(q.y) + .5, w = Math.round(q.w), h = Math.round(q.h);
+        pen.strokeStyle = "rgba(226,96,127,.75)"; pen.strokeRect(x, y, w, h);
+        pen.fillStyle = "#f6e9ea";
+        [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(([a, b]) => pen.fillRect(a - 2.5, b - 2.5, 5, 5));
+        if (tag === "p" || (tag === "h1" && i) || (tag === "span" && W < 700) || (tag === "a" && H < 480)) return;
+        const text = tag === "h1" ? "h1   font-size: " + Math.round(parseFloat(getComputedStyle(e).fontSize)) + "px" : tag + "   " + Math.round(q.tw) + " × " + Math.round(q.th);
+        const lw = pen.measureText(text).width + 16, lx = lang === "ar" ? x : x + w - lw, ly = tag === "h1" ? y - 27 : y + h + 5;
+          if (ly < 2 || ly + 24 > H) return;
+      pen.fillStyle = "#8c1230"; pen.fillRect(lx, ly, lw, 22);
+        pen.fillStyle = "#f6e9ea"; pen.fillText(text, lx + 8, ly + 11.5);
+      });
+      pen.globalAlpha = 1;
+      return;
+    }
+  
+    // مربع الفحص
+    if (age < 1.2) return;
+    const pick = hovered ? els.indexOf(hovered) : calm ? 0 : Math.floor((age - 1.2) / 2.6) % els.length;
+    const q = rects[Math.max(0, pick)], tag = els[Math.max(0, pick)];
+    if (!box || calm) box = { ...q };
+    const ease = 1 - Math.exp(-dt * 9);
+    for (const k in q) box[k] += (q[k] - box[k]) * ease;
+    const x = Math.round(box.x) + .5, y = Math.round(box.y) + .5, w = Math.round(box.w), h = Math.round(box.h);
+    pen.fillStyle = "rgba(246,233,234,.07)"; pen.fillRect(x, y, w, h);
+    pen.lineWidth = 1; pen.strokeStyle = "#f6e9ea"; pen.strokeRect(x, y, w, h);
+    pen.fillStyle = "#f6e9ea";
+    [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(([a, b]) => pen.fillRect(a - 3, b - 3, 6, 6));
+    const name = tag === els[0] ? "h2" : tag.tagName.toLowerCase(), text = name + "   " + Math.round(box.tw) + " × " + Math.round(box.th);
+    pen.font = '500 12px "Alexandria", sans-serif'; pen.direction = "ltr"; pen.textAlign = "left"; pen.textBaseline = "middle";
+    const lw = pen.measureText(text).width + 18, lx = lang === "ar" ? x + w - lw : x;
+    const far = Math.abs(q.x - box.x) + Math.abs(q.y - box.y) + Math.abs(q.w - box.w), ly = tag === els[0] ? y - 27 : y + h + 5;
+    pen.globalAlpha = clamp(1 - far / 40, 0, 1);              // المقاس بيظهر لما المربع يوصل مكانه
+    pen.fillRect(lx, ly, lw, 23);
+    pen.fillStyle = "#5e0b1f"; pen.fillText(text, lx + 9, ly + 12);
+    pen.globalAlpha = 1;
+  };
+}
+
+/* --- الهيرو: نفس الصفحة مرتين، جاهزة ومخطط، وخط مايل بينهم --- */
+const hero = $("#hero"), panel = $("#panel"), blue = $("#blue"), head = $("#head"), title = $("#title"), foot = $("#foot"), grip = $("#grip"), role = $(".role");
+const REST = .62;                                         // مكان الخط وهو ساكت: 62% موقع جاهز
+let share = calm ? REST : 0, mode = "", natural = 6, knob = .5;
+
+function drawHero() {
+  const pad = parseFloat(getComputedStyle($(".panel-in")).paddingInlineStart), inner = hero.clientWidth - pad * 2;
+  const want = lang + (inner < 640);
+  if (want !== mode) {
+    mode = want;
+    const lines = inner < 640 ? ME.headline[lang] : [ME.headline[lang].join(" ")];
+    title.replaceChildren(...lines.map(l => {
+      const o = document.createElement("span"), i = document.createElement("span");
+      o.className = "rv in done"; i.textContent = l; o.append(i); return o;
+    }));
+    title.style.setProperty("--size", "100px");
+    natural = Math.max(...[...title.children].map(e => e.offsetWidth)) / 100;
+    title.style.removeProperty("--size");
+  }
+  let size = Math.min(inner / natural * .985, 190);
+  hero.style.setProperty("--size", size + "px");
+  const need = title.offsetHeight + role.offsetHeight + size * .2, room = head.clientHeight;
+  if (need > room) hero.style.setProperty("--size", Math.max(30, size * room / need) + "px");   // الشاشات القصيرة
+
+  // نسخة المخطط
+  blue.innerHTML = panel.innerHTML;
+  blue.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  blue.querySelectorAll("a").forEach(a => a.tabIndex = -1);
+  blue.querySelector(".roll").innerHTML = "<span>{{ service }}</span>";
+  // المقبض يقف في المساحة الفاضية بين الوصف والزراير
+  const top = hero.getBoundingClientRect().top;
+  knob = ((role.getBoundingClientRect().bottom + foot.getBoundingClientRect().top) / 2 - top) / hero.clientHeight;
+  drawEdge();
+  if (calm) heroPlan(0);
+}
+function drawEdge() {
+  const W = hero.clientWidth, H = hero.clientHeight, k = Math.min(H * .22, W * .3), rtl = lang === "ar";
+  const x = (rtl ? 1 - share : share) * (W + k) - k / 2, a = x + k / 2, b = x - k / 2;
+  panel.style.clipPath = rtl ? `polygon(${a}px 0, 100% 0, 100% 100%, ${b}px 100%)` : `polygon(0 0, ${a}px 0, ${b}px 100%, 0 100%)`;
+  grip.style.transform = `translateX(${x}px)`;
+  grip.firstElementChild.style.top = knob * 100 + "%";
+  grip.firstElementChild.style.transform = `translateX(${k * (.5 - knob)}px)`;
+  grip.style.setProperty("--slant", -Math.atan(k / H) * 180 / Math.PI + "deg");
+  grip.setAttribute("aria-valuenow", Math.round(share * 100));
+}
+const heroPlan = makePlan($("#plan"), hero, () => [...blue.querySelectorAll("h1 .rv, .role>span, .foot p, .btn")].filter(e => e.offsetWidth), true);
+
+/* الخط بيمشي مع الماوس أو الصباع، ولو محدش لمسه بيتنفس لوحده */
+let aim = null, held = 0, ready = false, t0 = 0;
+const toShare = x => { const q = hero.getBoundingClientRect(), v = (x - q.left) / q.width; return clamp(lang === "ar" ? 1 - v : v, .03, .97); };
+hero.addEventListener("pointermove", e => { if (ready) { aim = toShare(e.clientX); held = performance.now(); } });
+hero.addEventListener("pointerleave", () => { if (performance.now() - held < 5000) held = performance.now() - 4200; });
+grip.addEventListener("keydown", e => {
+  const grow = lang === "ar" ? "ArrowLeft" : "ArrowRight", shrink = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+  const to = { [grow]: share + .08, [shrink]: share - .08, ArrowUp: share + .08, ArrowDown: share - .08, Home: 0, End: 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); aim = clamp(to, 0, 1); held = performance.now() + 6000;
+  if (calm) { share = aim; drawEdge(); }
+});
+function moveEdge(now) {
+  if (!t0) return;                                        // لسه الخطوط بترسم نفسها
+  const t = (now - t0) / 1000;
+  if (t < 1.5) share = inOut(t / 1.5);                    // الموقع بيتبني كله
+  else if (t < 2.7) share = 1 - (1 - REST) * inOut((t - 1.5) / 1.2);
+  else {
+    ready = true;
+    const free = now - held > 5000, to = free ? REST + .07 * Math.sin((t - 2.7) * .6) : aim;
+    share += (to - share) * (free ? .035 : .13);
+  }
+  drawEdge();
+}
+
+/* الحركة شغالة بس للي باين على الشاشة */
+const onScreen = new Set();
+let looping = false;
+function loop(now) {
+  if (!onScreen.size || calm) { looping = false; return; }
+  looping = true;
+  if (!document.hidden) {
+    if (onScreen.has("plan")) { moveEdge(now); heroPlan(now); }
+    if (onScreen.has("guides")) footPlan(now);
+  }
+  requestAnimationFrame(loop);
+}
+const watch = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? onScreen.add(e.target.id) : onScreen.delete(e.target.id));
+  if (calm) { heroPlan(0); footPlan(0); }
+  if (!looping) requestAnimationFrame(loop);
+});
+
+/* --- الكلمة اللي بتتبدل --- */
+const roll = $("#roll");
+let word = 0, rollTimer;
+function setWord(i, move) {
+  const old = roll.lastElementChild, el = document.createElement("span");
+  word = i; el.textContent = ROLL[lang][i]; roll.append(el);
+  hero.style.setProperty("--rw", "calc(1em + " + el.offsetWidth / parseFloat(getComputedStyle(roll).fontSize) + "em)");
+  if (!old) return;
+  if (!move) return old.remove();
+  const o = { duration: 600, easing: "cubic-bezier(.7,0,.15,1)", fill: "both" };
+  el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], o);
+  old.animate([{ transform: "none" }, { transform: "translateY(-100%)" }], o).finished.then(() => old.remove());
+}
+function startRoll() {
+  clearInterval(rollTimer); roll.replaceChildren(); setWord(0);
+  if (calm) return;
+  let left = ROLL[lang].length * 3;                       // 3 لفات وبعدين يقف
+  rollTimer = setInterval(() => { if (document.hidden) return; setWord((word + 1) % ROLL[lang].length, true); if (!--left) clearInterval(rollTimer); }, 2400);
+}
+
+/* --- ظهور العناوين، ونور الكلام مع السكرول، والقسم الحالي في القايمة --- */
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: .6 });
+$$("section .rv").forEach(e => seen.observe(e));
+const about = $("#about"), navs = $$(".top nav a");
+function splitAbout() {
+  about.replaceChildren(...about.dataset[lang].split(" ").flatMap(w => [Object.assign(document.createElement("span"), { textContent: w }), " "]));
+}
+function drawScroll() {
+  const r = about.getBoundingClientRect(), words = about.children;
+  const t = calm ? 1 : clamp((innerHeight * .88 - r.top) / (innerHeight * .5), 0, 1);
+  for (let i = 0; i < words.length; i++) words[i].classList.toggle("lit", i < t * words.length);
+  const end = scrollY + innerHeight > root.scrollHeight - 40;
+  let now = null;
+  navs.forEach(a => { if (end || $(a.hash).getBoundingClientRect().top < innerHeight * .45) now = a; });
+  navs.forEach(a => { a.classList.toggle("now", a === now); a === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+}
+let ticking = 0;
+addEventListener("scroll", () => { if (!ticking) ticking = requestAnimationFrame(() => { ticking = 0; drawScroll(); }); }, { passive: true });
+
+/* --- الأعمدة --- */
+const cols = $$(".col");
+const openCol = c => cols.forEach(x => x.classList.toggle("on", x === c));
+cols.forEach(c => {
+  c.addEventListener("click", () => openCol(c));
+  c.addEventListener("focus", () => c.matches(":focus-visible") && openCol(c));
+  c.addEventListener("pointerenter", e => e.pointerType === "mouse" && innerWidth > 860 && openCol(c));
+});
+
+/* --- المشاريع: [x, y, w, h, لون] بالنسبة المئوية --- */
+const TONE = ["#8c1230", "#f6e9ea", "#000", "#2b0610", "#c9a3a9"];
+const SKETCH = {
+  shop: {
+    desk: [[0,0,100,9,2],[4,3,12,3,1],[84,3,12,3,0],[0,9,100,43,0],[6,20,34,6,1],[6,29,22,4,4],[6,38,14,7,2],[52,14,42,33,3],[4,58,21,30,2],[27.6,58,21,30,2],[51.3,58,21,30,2],[75,58,21,30,2],[4,91,12,3,1],[27.6,91,12,3,1],[51.3,91,12,3,1],[75,91,12,3,1]],
+    mob:  [[0,0,100,8,2],[7,3,30,2.4,1],[80,3,13,2.4,0],[0,8,100,42,0],[7,35,66,4,1],[7,41,44,2.6,4],[7,45,0,0,2],[7,12,86,20,3],[7,54,41,16,2],[52,54,41,16,2],[7,77,41,16,2],[52,77,41,16,2],[7,72,24,1.8,1],[52,72,24,1.8,1],[7,95,24,1.8,1],[52,95,24,1.8,1]] },
+  landing: {
+    desk: [[0,0,100,9,2],[4,3,12,3,1],[84,2.5,12,4,0],[0,9,100,52,0],[24,20,52,7,1],[31,30,38,7,1],[36,41,28,3,4],[43,48,14,7,2],[4,66,29,20,3],[35.5,66,29,20,3],[67,66,29,20,3],[8,72,14,3,1],[39.5,72,14,3,1],[71,72,14,3,1],[8,78,20,2,4],[0,91,100,9,2]],
+    mob:  [[0,0,100,8,2],[7,3,30,2.4,1],[72,2.5,21,3.4,0],[0,8,100,40,0],[7,15,82,4.4,1],[7,21.5,60,4.4,1],[7,29,70,2,4],[7,35,86,7,2],[7,52,86,12,3],[7,66,86,12,3],[7,80,86,12,3],[13,55,40,2.2,1],[13,69,40,2.2,1],[13,83,40,2.2,1],[13,59,64,1.6,4],[0,95,100,5,2]] },
+  company: {
+    desk: [[0,0,100,9,2],[4,3,12,3,1],[86,3,10,3,4],[50,9,50,48,0],[4,18,36,6,1],[4,27,28,6,1],[4,38,34,2.4,4],[4,43,30,2.4,4],[4,49,14,6,0],[4,65,21,24,3],[27.6,65,21,24,3],[51.3,65,21,24,3],[75,65,21,24,3],[60,18,30,30,3],[4,92,14,2.6,1],[27.6,92,14,2.6,1]],
+    mob:  [[0,0,100,8,2],[7,3,30,2.4,1],[82,3,11,2.4,4],[0,8,100,28,0],[7,40,70,4,1],[7,46,52,4,1],[7,53,82,1.8,4],[7,57,70,1.8,4],[7,62,40,6,0],[7,73,41,16,3],[52,73,41,16,3],[7,94,41,6,3],[52,94,41,6,3],[24,13,52,18,3],[7,90.5,24,1.6,1],[52,90.5,24,1.6,1]] },
+  product: {
+    desk: [[0,0,100,9,2],[4,3,12,3,1],[84,3,12,3,0],[4,15,46,56,2],[4,75,10,16,3],[16,75,10,16,3],[28,75,10,16,3],[40,75,10,16,3],[56,17,34,6,1],[56,27,22,4,4],[56,35,16,7,0],[56,48,6,9,1],[64,48,6,9,0],[72,48,6,9,3],[56,64,38,10,1],[56,79,30,2.6,4]],
+    mob:  [[0,0,100,8,2],[7,3,30,2.4,1],[80,3,13,2.4,0],[7,12,86,34,2],[7,48,19,8,3],[29.3,48,19,8,3],[51.6,48,19,8,3],[74,48,19,8,3],[7,60,66,4,1],[7,66,40,2.2,4],[7,71,30,4.4,0],[7,79,12,5,1],[22,79,12,5,0],[37,79,12,5,3],[7,89,86,8,1],[55,72,38,2,4]] },
+  cart: {
+    desk: [[0,0,100,9,2],[4,3,12,3,1],[84,3,12,3,0],[4,16,26,6,1],[4,28,56,18,3],[4,49,56,18,3],[4,70,56,18,3],[6,31,9,12,0],[6,52,9,12,2],[6,73,9,12,0],[18,35,24,3,1],[18,56,20,3,1],[18,77,26,3,1],[65,28,31,60,3],[69,34,18,4,4],[69,74,23,9,1]],
+    mob:  [[0,0,100,8,2],[7,3,30,2.4,1],[80,3,13,2.4,0],[7,12,46,4,1],[7,20,86,13,3],[7,35,86,13,3],[7,50,86,13,3],[11,22,18,9,0],[11,37,18,9,2],[11,52,18,9,0],[34,25,44,2.2,1],[34,40,36,2.2,1],[34,55,48,2.2,1],[7,67,86,29,3],[13,72,40,2.6,4],[13,85,74,7,1]] },
+  article: {
+    desk: [[0,0,100,3,2],[8,11,14,4,1],[84,11,8,4,0],[8,24,56,10,1],[8,37,40,10,1],[8,51,20,3,4],[70,24,22,30,2],[8,62,84,38,3],[14,70,30,3,4],[14,76,34,3,4],[14,82,28,3,4],[14,88,32,3,4],[56,70,30,3,4],[56,76,24,3,4],[56,82,30,3,4],[56,88,18,3,0]],
+    mob:  [[0,0,100,2,2],[7,6,30,2.6,1],[79,6,14,2.6,0],[7,14,80,5,1],[7,21,58,5,1],[7,29,36,1.8,4],[7,34,86,22,2],[0,60,100,40,3],[7,65,82,1.8,4],[7,69,86,1.8,4],[7,73,76,1.8,4],[7,77,84,1.8,4],[7,83,80,1.8,4],[7,87,70,1.8,4],[7,91,82,1.8,4],[7,95,40,1.8,0]] }
+};
+const list = $("#list"), stage = $("#stage"), frame = $("#frame");
+let cat = "pages", current = 0, view = "desk";
+const shown = () => PROJECTS.filter(p => p.cat === cat);
+const blocks = SKETCH.shop.desk.map(() => { const b = document.createElement("div"); b.className = "b"; frame.append(b); return b; });
+
+function drawProject() {
+  const p = shown()[current]; if (!p) return;
+  const plan = (SKETCH[p.sketch] || SKETCH.shop)[view];
+  blocks.forEach((b, i) => {
+    const [x, y, w, h, c] = plan[i] || [50, 50, 0, 0, 2];
+    Object.assign(blocks[i].style, { insetInlineStart: x + "%", top: y + "%", width: w + "%", height: h + "%", background: TONE[c], transitionDelay: i * 14 + "ms" });
+  });
+  stage.classList.toggle("mob", view === "mob");
+  const src = view === "mob" ? p.imageMobile || p.image : p.image, old = frame.querySelectorAll(".shot");
+  if (src) {
+    const img = new Image(); img.className = "shot"; img.src = src; img.alt = p.title[lang];
+    img.onerror = () => img.remove();
+    frame.append(img); setTimeout(() => old.forEach(o => o.remove()), 800);
+  } else old.forEach(o => o.remove());
+  $$(".item").forEach((el, i) => { el.classList.toggle("on", i === current); el.firstChild.setAttribute("aria-expanded", i === current); });
+  $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view));
+}
+function buildList() {
+  list.replaceChildren(...shown().map((p, i) => {
+    const el = document.createElement("div"); el.className = "item";
+    const b = document.createElement("button"); b.type = "button"; b.append(p.title[lang]);
+    if (MADE[p.madeWith]) b.append(Object.assign(document.createElement("small"), { textContent: MADE[p.madeWith][lang] }));
+    b.onclick = () => { if (current !== i) { current = i; drawProject(); } };
+    const more = document.createElement("div"); more.className = "more";
+    const box = document.createElement("div"), t = document.createElement("p");
+    t.textContent = p.text[lang];
+    box.append(t);
+    if (p.url) { const a = document.createElement("a"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = lang === "ar" ? "افتح الموقع" : "Open the site"; box.append(a); }
+    more.append(box); el.append(b, more); return el;
+  }));
+}
+const tabs = $$("[data-cat]");
+function drawTabs() {
+  $("#tabs").classList.toggle("two", cat === "shops");
+  tabs.forEach(t => { const on = t.dataset.cat === cat; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+}
+let sweeping = false;
+function openCat(c) {
+  if (c === cat) return;
+  cat = c; current = 0; drawTabs(); buildList();
+  [...list.children].forEach((el, i) => el.classList.toggle("on", !i));
+  if (calm) return drawProject();
+  [...list.children].forEach((el, i) => el.animate([{ clipPath: lang === "ar" ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }], { duration: 600, delay: 200 + i * 90, easing: "cubic-bezier(.7,0,.15,1)", fill: "backwards" }));
+  if (sweeping) return;                                   // المسحة شغالة، وهتكمل على آخر اختيار
+  sweeping = true;
+  sweep(stage, (cat === "shops") === (lang === "ar") ? "left" : "right", drawProject, 60).then(() => { sweeping = false; drawProject(); });
+}
+tabs.forEach((t, i) => {
+  t.onclick = () => openCat(t.dataset.cat);
+  t.onkeydown = e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const o = tabs[1 - i]; openCat(o.dataset.cat); o.focus(); } };
+});
+$$("[data-view]").forEach(b => b.onclick = () => { if (view !== b.dataset.view) { view = b.dataset.view; drawProject(); } });
+
+/* --- كلمني --- */
+const mail = $("#mail"), copy = $("#copy"), site = $("#contact");
+const footPlan = makePlan($("#guides"), site, () => [site.querySelector(".rv"), site.querySelector(".reach p"), mail, copy, ...$("#links").children]);
+mail.href = ME.whatsapp ? "https://wa.me/" + ME.whatsapp : "mailto:" + ME.email;
+if (ME.whatsapp) { mail.target = "_blank"; mail.rel = "noopener"; }
+copy.onclick = async () => {
+  try { await navigator.clipboard.writeText(ME.email); }
+  catch {                                   // لو الموقع لسه من غير https
+    const t = document.createElement("textarea"); t.value = ME.email; document.body.append(t); t.select(); document.execCommand("copy"); t.remove();
+  }
+  copy.textContent = lang === "ar" ? "الإيميل اتنسخ" : "Email copied";
+  setTimeout(() => copy.textContent = lang === "ar" ? copy.dataset.ar : copy.dataset.en, 2000);
+};
+
+/* --- اللغة --- */
+$$("[data-en]").forEach(el => { if (!el.dataset.ar) el.dataset.ar = el.textContent; });
+function setLang(l) {
+  lang = l; root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+  $$("[data-en]").forEach(el => el.textContent = el.dataset[l]);
+  document.title = ME.name[l] + (l === "ar" ? " | مهندس سوفتوير" : " | Software Engineer");
+  const btn = $("#lang"); btn.textContent = l === "ar" ? "English" : "عربي"; btn.lang = l === "ar" ? "en" : "ar";
+  grip.setAttribute("aria-label", l === "ar" ? "الخط بين المخطط والموقع" : "Line between the plan and the finished page");
+  mail.textContent = ME.whatsapp ? (l === "ar" ? "كلمني على واتساب" : "Message me on WhatsApp") : (l === "ar" ? "ابعتلي إيميل" : "Send an email");
+  const links = [["Email", ME.whatsapp && "mailto:" + ME.email], ["GitHub", ME.github], ["LinkedIn", ME.linkedin]].filter(x => x[1]);
+  $("#links").replaceChildren(...links.map(([n, h]) => { const a = document.createElement("a"); a.href = h; if (n !== "Email") { a.target = "_blank"; a.rel = "noopener"; } a.textContent = n; return a; }),
+    Object.assign(document.createElement("span"), { textContent: ME.name[l] + " " + new Date().getFullYear() }));
+  mode = "";
+  splitAbout(); drawTabs(); buildList(); drawProject(); drawHero(); drawScroll(); startRoll();
+  try { localStorage.setItem("lang", l); } catch {}
+}
+
+const curtain = $("#curtain");
+let switching = false;
+$("#lang").onclick = async () => {
+  if (switching) return;
+  const to = lang === "ar" ? "en" : "ar";
+  if (calm) return setLang(to);
+  switching = true;
+  const word = curtain.lastElementChild; word.textContent = to === "ar" ? "عربي" : "English";
+  curtain.style.visibility = "visible";
+  await sweep(curtain, to === "ar" ? "right" : "left", () => setLang(to), 420);
+  curtain.style.visibility = "";
+  switching = false;
+};
+
+/* --- البداية --- */
+let first = "ar";
+try { first = localStorage.getItem("lang") || first; } catch {}
+setLang(first === "en" ? "en" : "ar");
+addEventListener("resize", () => { drawHero(); drawScroll(); if (calm) footPlan(0); });
+
+const fontsIn = Promise.all(["ابت", "abc"].map(t => document.fonts.load('800 20px "Alexandria"', t))).catch(() => {});
+const remeasure = () => { mode = ""; drawHero(); setWord(word); if (calm) footPlan(0); };
+Promise.race([fontsIn, new Promise(r => setTimeout(r, 1500))]).then(() => {
+  remeasure();
+  [$("#plan"), $("#guides")].forEach(c => watch.observe(c));
+  setTimeout(() => { t0 = performance.now(); }, 1300);    // المخطط الأول، وبعدين الموقع
+});
+document.fonts.ready.then(remeasure);
+</script>
+</body>
+</html>
